@@ -1,0 +1,9 @@
+# Only needed to RE-RUN the agent (notebooks 01 and 03). On Google Colab the notebooks install these themselves.
+-r requirements.txt
+torch
+transformers
+accelerate
+bitsandbytes
+datasets
+faiss-cpu
+sentence-transformers

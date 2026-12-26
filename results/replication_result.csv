@@ -1,0 +1,7 @@
+reference,tested,scoring,n,ref_acc,tested_acc,fixed,broke,p_value,sec_ref,sec_tested
+baseline,evidence,strict,100,0.36,0.41,10,5,0.302,12.7,25.6
+baseline,evidence,lenient,100,0.37,0.41,10,6,0.454,12.7,25.6
+baseline,evidence_type,strict,100,0.36,0.45,14,5,0.064,12.7,26.5
+baseline,evidence_type,lenient,100,0.37,0.45,14,6,0.115,12.7,26.5
+evidence,evidence_type,strict,100,0.41,0.45,4,0,0.125,25.6,26.5
+evidence,evidence_type,lenient,100,0.41,0.45,4,0,0.125,25.6,26.5

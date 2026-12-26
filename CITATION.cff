@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Building and Diagnosing a Tool-Using LLM Agent: A Failure-Mode Analysis of Multi-Step Reasoning"
+type: software
+authors:
+  - family-names: Rao
+    given-names: Bhargav R
+license: MIT
+repository-code: "https://github.com/bhargavrrao-web/llm-agent-failure-analysis"
+date-released: 2026-12-26
+keywords:
+  - llm-agents
+  - react
+  - failure-analysis
+  - hotpotqa
+  - gsm8k

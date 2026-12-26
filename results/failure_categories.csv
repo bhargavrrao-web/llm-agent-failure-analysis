@@ -1,0 +1,9 @@
+label_lenient,all,baseline
+1_planning,44,32
+2_tool_selection,2,3
+3_tool_input,3,2
+4_observation_misread,35,15
+5_hallucinated_observation,1,5
+6_premature_stopping,1,59
+7_loop,26,1
+8_other_unclear,0,0

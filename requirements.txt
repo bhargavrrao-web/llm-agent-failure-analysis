@@ -1,0 +1,9 @@
+# CPU-only: enough for scripts/recompute_results.py and notebooks 02 and 04
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+openpyxl
+tqdm
+jupyter
