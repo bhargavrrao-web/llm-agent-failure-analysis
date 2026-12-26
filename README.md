@@ -18,7 +18,7 @@ Everything runs on a free Google Colab T4 GPU, with no paid API and no agent fra
 ## TL;DR
 
 - The baseline agent scores **59% on GSM8K** and **20% on HotpotQA** (100 random problems each).
-- Why it fails: on fact questions mostly **stopping after one search** (53 of 80 wrong runs); on math mostly **setting the calculation up wrongly** (29 of 41).
+- Why it fails: on fact questions mostly **stopping after one search** (54 of 76 wrong runs, lenient scoring); on math mostly **setting the calculation up wrongly** (27 of 41).
 - Of five checks, only **`evidence`** (require two searches before answering) helped, and modestly: **+12 points on the first 50 problems, +5 on 100 new ones, p = 0.30**. The first estimate was too optimistic.
 - A sixth check, **`answer_type`**, designed from the failure analysis, fixed **4 of the 5** problems where it fired and broke none. The best configuration (evidence + answer_type) reached **45% vs 36%** on the new problems (p = 0.064: suggestive, not significant).
 - Running **all checks together** gave no significant gain and was **2.9x slower** on HotpotQA. Nothing helped on math.
@@ -81,18 +81,20 @@ For `evidence`, that is **+12 points on the first 50 problems, +5 on 100 new one
 
 **Cost per problem:** HotpotQA 12.0 s -> 34.8 s with all checks (2.9x; 2.4 -> 6.4 model calls). GSM8K 18.3 s -> 21.9 s.
 
-**Why the baseline fails** (all 121 wrong baseline runs: 41 math, 80 facts; [full listing](results/all_failed_cases.txt))
+**Why the agent fails** (rule-based labels, lenient scoring, 100 problems per dataset; totals match [failure_categories.csv](agent_project/failure_categories.csv))
 
-| Category | GSM8K | HotpotQA |
-|---|---|---|
-| Planning (wrong setup / wrong entity) | 29 | 5 |
-| Premature stopping | 5 | 53 |
-| Observation misread | 4 | 10 |
-| Hallucinated observation | 2 | 3 |
-| Tool selection | 1 | 2 |
-| Loop | 0 | 1 |
-| Other (not a real failure: partial name, date format) | 0 | 6 |
-| **Total wrong** | **41** | **80** |
+| Category | Baseline GSM8K | Baseline HotpotQA | Baseline total | All checks total |
+|---|---|---|---|---|
+| Planning (wrong setup / wrong entity) | 27 | 5 | 32 | 44 |
+| Premature stopping | 5 | 54 | 59 | 1 |
+| Observation misread | 4 | 11 | 15 | 35 |
+| Hallucinated observation | 2 | 3 | 5 | 1 |
+| Tool selection | 1 | 2 | 3 | 2 |
+| Tool input | 2 | 0 | 2 | 3 |
+| Loop | 0 | 1 | 1 | 26 |
+| **Total wrong** | **41** | **76** | **117** | **112** |
+
+The [full listing of wrong baseline runs](results/all_failed_cases.txt) uses strict scoring (121 runs) and the more detailed rules of notebook 04, so its category counts differ slightly from this table.
 
 **Where the "loops" come from.** With all checks, 24 HotpotQA runs hit the 8-step limit (baseline: 1). All 24 contained verifier rejections, which used 45% of their steps. So most extra loops are the verifier's own retries using up the step budget, not the agent repeating itself. A larger step budget was not tested.
 
@@ -191,7 +193,7 @@ Trace files are named `traces_<config>_<dataset>.jsonl`, where `config` is `pilo
 | `loop` | repetition | the same action with the same input cannot run twice |
 | `answer_type` | wrong answer type | yes/no questions need yes/no; when/what-year need a date; how-many need a number; pick-one questions must name an option |
 
-**Failure taxonomy.** Seven categories (planning, tool selection, tool input, observation misread, hallucinated observation, premature stopping, loop) plus "other" for acceptable answers that string matching rejected. The category and the *failing step* are assigned by fixed, readable rules (first match wins); see notebook 04.
+**Failure taxonomy.** Seven categories: planning, tool selection, tool input, observation misread, hallucinated observation, premature stopping and loop. Fixed, readable rules assign them (first match wins); the counts above come from `auto_label` in notebooks 01 and 02. Notebook 04 applies a more detailed rule set that also marks the *failing step* and adds "other" for acceptable answers that string matching rejected.
 
 **Scoring.** GSM8K: last number equals the gold number. HotpotQA strict: normalised exact match, or a short answer containing the gold answer. HotpotQA lenient: also accepts a partial name (for example "Emilio Sanchez" for the full name). The lenient rule was added after reading real traces, so both are always reported.
 
