@@ -21,7 +21,7 @@ Everything runs on a free Google Colab T4 GPU, with no paid API and no agent fra
 - Why it fails: on fact questions mostly **stopping after one search** (54 of 76 wrong runs, lenient scoring); on math mostly **setting the calculation up wrongly** (27 of 41).
 - Of five checks, only **`evidence`** (require two searches before answering) helped, and modestly: **+12 points on the first 50 problems, +5 on 100 new ones, p = 0.30**. The first estimate was too optimistic.
 - A sixth check, **`answer_type`**, designed from the failure analysis, fixed **4 of the 5** problems where it fired and broke none. The best configuration (evidence + answer_type) reached **45% vs 36%** on the new problems (p = 0.064: suggestive, not significant).
-- Running **all checks together** gave no significant gain and was **2.9x slower** on HotpotQA. Nothing helped on math.
+- Running **all checks together** gave no significant gain and was **2.9x slower** on HotpotQA. No check gave a meaningful gain on math.
 - These are **exploratory** results: one small model, 100 problems per dataset, unadjusted p-values. See [Limitations](#limitations).
 
 ## The verifier in action
