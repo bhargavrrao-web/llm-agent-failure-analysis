@@ -1,6 +1,6 @@
 # Building and Diagnosing a Tool-Using LLM Agent
 
-**A failure-mode analysis of multi-step reasoning with a small open-weight model**
+Failure analysis of a tool-using LLM agent
 
 [![Verify results](https://github.com/bhargavrrao-web/llm-agent-failure-analysis/actions/workflows/verify.yml/badge.svg)](https://github.com/bhargavrrao-web/llm-agent-failure-analysis/actions/workflows/verify.yml)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
