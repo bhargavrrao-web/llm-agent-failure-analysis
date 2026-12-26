@@ -19,7 +19,7 @@ Everything runs on a free Google Colab T4 GPU, with no paid API and no agent fra
 
 - The baseline agent scores **59% on GSM8K** and **20% on HotpotQA** (100 random problems each).
 - Why it fails: on fact questions mostly **stopping after one search** (53 of 80 wrong runs); on math mostly **setting the calculation up wrongly** (29 of 41).
-- Of five checks, only **`evidence`** (require two searches before answering) helped, and modestly: **+12 points on the first 50 problems, but only +5 on 100 new ones** (p = 0.30). The first estimate was too optimistic.
+- Of five checks, only **`evidence`** (require two searches before answering) helped, and modestly: **+12 points on the first 50 problems, +5 on 100 new ones, p = 0.30**. The first estimate was too optimistic.
 - A sixth check, **`answer_type`**, designed from the failure analysis, fixed **4 of the 5** problems where it fired and broke none. The best configuration (evidence + answer_type) reached **45% vs 36%** on the new problems (p = 0.064: suggestive, not significant).
 - Running **all checks together** gave no significant gain and was **2.9x slower** on HotpotQA. Nothing helped on math.
 - These are **exploratory** results: one small model, 100 problems per dataset, unadjusted p-values. See [Limitations](#limitations).
@@ -74,6 +74,8 @@ All numbers can be recomputed from the saved traces with `python scripts/recompu
 | baseline | 36% (37%) | - | 12.7 |
 | evidence | 41% (41%) | 10 / 5 (0.30) | 25.6 |
 | evidence + answer_type | 45% (45%) | 14 / 5 (0.064) | 26.5 |
+
+For `evidence`, that is **+12 points on the first 50 problems, +5 on 100 new ones, p = 0.30**.
 
 `answer_type` fired on 5 of 100 problems. With `evidence` alone none of those 5 was correct; with `answer_type` four were, and none broke. With only four changed problems no test can give p < 0.125, so read it as the mechanism working as designed, not as proof of an improvement.
 
